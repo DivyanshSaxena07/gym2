@@ -3,14 +3,19 @@ import { motion } from "framer-motion";
 import { Phone, Mail } from "lucide-react";
 import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Pagination } from "swiper/modules";
+import "swiper/css";
+import "swiper/css/pagination";
 
 function GallerySlider() {
   const images = [
-    "/images/spgym3.png",
-    "/images/gym1.jpg",
+    "/images/gy2.jpg",
+
     "/images/gym2.jpg",
     "/images/spgym.jpg",
     "/images/spgym2.jpg",
+    "/images/gy.jpg",
     "/images/gym1.jpg",
     "/images/gym2.jpg",
   ];
@@ -28,6 +33,8 @@ function GallerySlider() {
       setStartIndex(startIndex - 1);
     }
   };
+
+ 
 
   return (
     <div className="relative overflow-hidden">
@@ -73,23 +80,39 @@ function GallerySlider() {
 export default function App() {
   const [isOpen, setIsOpen] = useState(false);
 
+   const handleWhatsAppSubmit = (e) => {
+    e.preventDefault();
+
+    const name = e.target.name.value;
+    const email = e.target.email.value;
+    const message = e.target.message.value;
+
+    const phoneNumber = "916386266256"; // without + sign
+
+    const text = `${message},%0A%0AName: ${name}%0AEmail: ${email}%0A`;
+
+    const whatsappURL = `https://wa.me/${phoneNumber}?text=${text}`;
+
+    window.open(whatsappURL, "_blank");
+  };
+
   return (
     <div className="bg-black text-white font-sans scroll-smooth overflow-x-hidden">
       {/* NAVBAR */}
       <nav className="fixed w-full z-50 bg-black/80 backdrop-blur-md border-b border-yellow-500/20">
-        <div className="max-w-7xl mx-auto flex justify-between items-center px-6 py-4">
+        <div className="max-w-7xl mx-auto flex justify-between items-center px-6 py-2">
           {/* <h1 className="text-2xl font-extrabold tracking-wider bg-gradient-to-r from-yellow-400 to-orange-500 bg-clip-text text-transparent">
             FITNESS LORD GYM
           </h1> */}
 
           <div className="flex items-center space-x-3">
             <img
-              src="/images/logo.png"
+              src="/images/logo2.png"
               alt="Fitness Lord Gym Logo"
-              className="h-12 w-12 object-contain"
+              className="h-18 w-18 object-contain"
             />
             <h1 className="text-xl md:text-2xl font-extrabold tracking-wider bg-gradient-to-r from-yellow-400 to-orange-500 bg-clip-text text-transparent">
-              FITNESS LORD GYM
+              PACIFY FITNESS GYM
             </h1>
           </div>
           <div className="space-x-8 hidden md:flex font-medium">
@@ -133,11 +156,11 @@ export default function App() {
           transition={{ duration: 1 }}
         >
           <h2 className="text-5xl md:text-7xl font-extrabold mb-6 leading-tight">
-            Your{" "}
+            Power Your{" "}
             <span className="text-yellow-400 drop-shadow-[0_0_20px_rgba(255,255,0,0.7)]">
-              Agression
+              Peace
             </span>{" "}
-            is your Pre-Workout
+            with pacify
           </h2>
           <p className="text-lg md:text-xl text-gray-300 mb-8">
             Strength. Discipline. Transformation.
@@ -188,6 +211,122 @@ export default function App() {
                   Structured plans designed to push your limits and deliver real
                   transformation.
                 </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* TRANSFORMATIONS */}
+      {/* TRANSFORMATIONS */}
+      <section id="transformations" className="py-24 px-6 bg-black">
+        <h3 className="text-4xl font-bold text-center mb-16 bg-gradient-to-r from-orange-400 to-yellow-500 bg-clip-text text-transparent">
+          Real Transformations
+        </h3>
+
+        {/* Mobile Slider */}
+        <div className="md:hidden max-w-sm mx-auto">
+          <Swiper
+            modules={[Pagination]}
+            spaceBetween={20}
+            slidesPerView={1}
+            pagination={{ clickable: true }}
+          >
+            {[
+              {
+                name: "Anjali Sharma",
+                image: "/images/t1.png",
+                time: "20 Days. Visible Change.",
+              },
+              {
+                name: "Rohit Verma",
+                image: "/images/t2.png",
+                time: "8 Weeks Transformation",
+              },
+              {
+                name: "Neha Singh",
+                image: "/images/t3.png",
+                time: "10 Weeks Transformation",
+              },
+              {
+                name: "Neha Singh",
+                image: "/images/t4.png",
+                time: "1 Month. Visible Change.",
+              },
+              {
+                name: "Neha Singh",
+                image: "/images/t5.png",
+                time: "6 Weeks Transformation",
+              },
+            ].map((client, i) => (
+              <SwiperSlide key={i}>
+                <div className="bg-black border border-yellow-500/40 rounded-2xl overflow-hidden shadow-lg">
+                  <img
+                    src={client.image}
+                    alt={client.name}
+                    className="w-full h-[400px] object-cover"
+                  />
+                  <div className="p-6 text-center">
+                    <h4 className="text-xl font-bold text-yellow-400">
+                      {client.name}
+                    </h4>
+                    <p className="text-gray-400 text-sm mt-2">{client.time}</p>
+                  </div>
+                </div>
+              </SwiperSlide>
+            ))}
+          </Swiper>
+        </div>
+
+        {/* Desktop Grid */}
+        <div className="hidden md:grid md:grid-cols-3 gap-10 max-w-7xl mx-auto">
+          {[
+            {
+              name: "Anjali Sharma",
+              image: "/images/t1.png",
+              time: "20 Days. Visible Change.",
+              coach: "Virat Singh Kushwaha",
+            },
+            {
+              name: "Rohit Verma",
+              image: "/images/t2.png",
+              time: "8 Weeks Transformation",
+              coach: "Lucky Pal",
+            },
+            {
+              name: "Neha Singh",
+              image: "/images/t3.png",
+              time: "10 Weeks Transformation",
+              coach: "Naagar Bhatia",
+            },
+            {
+              name: "Neha Singh",
+              image: "/images/t4.png",
+              time: "1 Month. Visible Change.",
+              coach: "Virat Singh Kushwaha",
+            },
+            {
+              name: "Neha Singh",
+              image: "/images/t5.png",
+              time: "6 Weeks Transformation",
+              coach: "Naagar Bhatia",
+            },
+          ].map((client, i) => (
+            <div
+              key={i}
+              className="bg-black border border-yellow-500/40 rounded-2xl overflow-hidden shadow-[0_0_30px_rgba(255,165,0,0.25)] hover:shadow-[0_0_60px_rgba(255,165,0,0.5)] transition duration-300"
+            >
+              <img
+                src={client.image}
+                alt={client.name}
+                className="w-full h-[400px] object-cover"
+              />
+              <div className="p-6 text-center">
+                <h4 className="text-xl font-bold">
+                  <span className="text-yellow-400">Coach - </span>
+                  <span className="text-white">{client.coach}</span>
+                </h4>
+                <p className="text-gray-400 text-sm mt-2">{client.time}</p>
               </div>
             </div>
           ))}
@@ -408,7 +547,7 @@ export default function App() {
           <div className="md:w-1/2">
             <div className="relative group">
               <img
-                src="/images/owner.png"
+                src="/images/oner.png"
                 alt="Founder"
                 className="rounded-2xl w-full h-full object-cover shadow-[0_0_50px_rgba(255,165,0,0.4)] transition duration-500 group-hover:scale-105"
               />
@@ -423,10 +562,11 @@ export default function App() {
             </h4>
 
             <p className="text-gray-400 text-lg leading-relaxed mb-6">
-              Fitness Lord Gym was not built as just another training facility.
-              It was created with a singular mission — to build stronger bodies
-              and stronger mindsets. The vision was simple: create a space where
-              discipline meets ambition, and transformation becomes inevitable.
+              PACIFY FITNESS GYM was not built as just another training
+              facility. It was created with a singular mission — to build
+              stronger bodies and stronger mindsets. The vision was simple:
+              create a space where discipline meets ambition, and transformation
+              becomes inevitable.
             </p>
 
             <p className="text-gray-400 text-lg leading-relaxed mb-6">
@@ -458,20 +598,19 @@ export default function App() {
             <div className="bg-black border border-yellow-500/40 p-6 rounded-2xl shadow-[0_0_25px_rgba(255,165,0,0.35)]">
               <h4 className="text-yellow-400 font-bold mb-2">Address</h4>
               <p className="text-gray-300">
-                3rd Floor, of Canara Bank building, Sant Nagar Chauraha, behind
-                Canara Bank, Gumti No.5, Darshan Purwa, Kanpur, Uttar Pradesh
-                208012
+                Plot No. 9, Infront Of Lucky Electronics, near Sarojni Nursing
+                Home, Damodar Nagar, Kanpur, Uttar Pradesh 208027
               </p>
             </div>
             <div className="bg-black border border-yellow-500/40 p-6 rounded-2xl shadow-[0_0_25px_rgba(255,200,0,0.35)] space-y-4">
               <div className="flex items-center space-x-3">
                 <Phone className="text-yellow-400 drop-shadow-[0_0_10px_rgba(255,165,0,0.8)]" />
-                <span className="text-gray-300 text-lg">+91 98895 37537</span>
+                <span className="text-gray-300 text-lg">+91 63862 66256</span>
               </div>
               <div className="flex items-center space-x-3">
                 <Mail className="text-orange-400 drop-shadow-[0_0_10px_rgba(255,200,0,0.8)]" />
                 <span className="text-gray-300 text-lg">
-                  fitnesslordgym@gmail.com
+                  pacifyfitnessgym@gmail.com
                 </span>
               </div>
             </div>
@@ -479,18 +618,18 @@ export default function App() {
               <div>
                 <h4 className="text-yellow-400 font-bold mb-1">Instagram</h4>
                 <a
-                  href="https://www.instagram.com/fitness_lord_gym"
+                  href="https://www.instagram.com/pacifyfitnessgym/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-orange-400 hover:text-yellow-400 transition"
                 >
-                  @fitness_lord_gym
+                  @pacifyfitnessgym
                 </a>
               </div>
               <div>
                 <h4 className="text-yellow-400 font-bold mb-1">Location</h4>
                 <a
-                  href="https://maps.app.goo.gl/2wuVMc6mcYME7rnC7"
+                  href="https://maps.app.goo.gl/BzXUFB7Wf6xt8xb16"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-orange-400 hover:text-yellow-400 transition"
@@ -502,18 +641,23 @@ export default function App() {
           </div>
 
           <div className="bg-black border border-yellow-500/40 p-8 rounded-2xl shadow-[0_0_40px_rgba(255,200,0,0.25)]">
-            <form className="space-y-4">
+            <form className="space-y-4" onSubmit={handleWhatsAppSubmit}>
               <input
                 type="text"
+                name="name"
                 placeholder="Your Name"
                 className="w-full p-3 rounded-lg bg-black border border-yellow-500/30 text-white"
               />
+
               <input
                 type="email"
+                name="email"
                 placeholder="Your Email"
                 className="w-full p-3 rounded-lg bg-black border border-yellow-500/30 text-white"
               />
+
               <textarea
+                name="message"
                 placeholder="Your Message"
                 rows="4"
                 className="w-full p-3 rounded-lg bg-black border border-yellow-500/30 text-white"
